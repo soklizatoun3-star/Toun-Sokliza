@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toun Sokliza — Supply Chain & Automation Engineering</title>
+<meta name="description" content="Toun Sokliza is a Supply Chain and Automation Engineering student at RUPP and Customer Service Support intern at APL Logistics, skilled in Excel, Power BI, and SolidWorks.">
+<meta property="og:title" content="Toun Sokliza — Supply Chain & Automation Engineering">
+<meta property="og:description" content="Toun Sokliza is a Supply Chain and Automation Engineering student at RUPP and Customer Service Support intern at APL Logistics, skilled in Excel, Power BI, and SolidWorks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f4;
+    --surface:#ffffff;
+    --ink:#14171c;
+    --muted:#5c6169;
+    --faint:#9497a0;
+    --indigo:#4338ca;
+    --indigo-light:#eeecfb;
+    --teal:#0f8f82;
+    --teal-light:#e4f5f2;
+    --line:#e6e5e0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 28px;}
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(247,247,244,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 28px; max-width:880px; margin:0 auto;
+  }
+  .nav-mark{font-family:'Sora', sans-serif; font-weight:600; font-size:15px;}
+  .nav-links{display:flex; gap:24px; font-size:13.5px; color:var(--muted);}
+  .nav-links a{color:var(--muted); text-decoration:none;}
+  .nav-links a:hover{color:var(--ink);}
+  @media (max-width:600px){ .nav-links{display:none;} }
+
+  .hero{padding:76px 0 56px; position:relative; overflow:hidden;}
+  .hero-net{position:absolute; top:-20px; right:-60px; width:340px; height:340px; opacity:0.55; pointer-events:none;}
+  @media (max-width:700px){ .hero-net{display:none;} }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--teal);
+    letter-spacing:.04em; display:flex; align-items:center; gap:8px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block;}
+  h1.hero-title{
+    font-family:'Sora', sans-serif; font-weight:700;
+    font-size:clamp(2.1rem, 5.2vw, 3.1rem);
+    line-height:1.12; letter-spacing:-0.02em; margin:0 0 18px; max-width:11ch;
+  }
+  .hero-sub{font-size:17px; line-height:1.65; color:var(--muted); max-width:56ch; margin:0 0 28px;}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn-primary{
+    font-family:'Inter', sans-serif; font-weight:500; font-size:14px;
+    background:var(--ink); color:#fff; text-decoration:none;
+    padding:12px 20px; border-radius:8px; display:inline-flex; align-items:center; gap:8px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn-primary:hover{background:var(--indigo); transform:translateY(-1px);}
+  .btn-ghost{
+    font-family:'Inter', sans-serif; font-weight:500; font-size:14px;
+    color:var(--ink); text-decoration:none; padding:12px 18px; border-radius:8px;
+    border:1px solid var(--line); display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .btn-ghost:hover{border-color:var(--faint); background:var(--surface);}
+
+  section{padding:52px 0;}
+  .sec-label{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--faint);
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;
+  }
+  h2.sec-title{font-family:'Sora', sans-serif; font-weight:600; font-size:1.5rem; letter-spacing:-0.01em; margin:0 0 22px;}
+  .about-text{font-size:16.5px; line-height:1.75; max-width:64ch; color:#2b2f35;}
+
+  .exp-card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:14px;}
+  .exp-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;}
+  .exp-role{font-weight:600; font-size:16px;}
+  .exp-org{color:var(--teal); font-size:13.5px; font-weight:500; margin-top:2px;}
+  .exp-period{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--faint); white-space:nowrap;}
+  .exp-list{margin:14px 0 0; padding-left:18px; font-size:14.5px; line-height:1.7; color:#333740;}
+  .exp-list li::marker{color:var(--indigo);}
+
+  .proof-grid{display:grid; grid-template-columns:1fr; gap:12px;}
+  .proof-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; text-decoration:none; color:inherit; display:block;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .proof-card:hover{border-color:var(--indigo); transform:translateY(-1px);}
+  .proof-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .proof-title{font-weight:600; font-size:15.5px;}
+  .proof-arrow{font-size:13px; color:var(--faint);}
+  .proof-tag{
+    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    color:var(--indigo); background:var(--indigo-light); padding:3px 8px; border-radius:5px;
+    margin-bottom:10px; letter-spacing:.03em;
+  }
+  .proof-desc{font-size:14px; line-height:1.6; color:var(--muted); margin-top:8px;}
+  .proof-source{font-size:12px; color:var(--faint); margin-top:10px; font-family:'JetBrains Mono', monospace;}
+
+  .edu-card{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; margin-bottom:12px;
+  }
+  .edu-name{font-weight:600; font-size:15.5px;}
+  .edu-sub{color:var(--muted); font-size:13.5px; margin-top:3px;}
+  .edu-badge{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal);
+    background:var(--teal-light); padding:5px 10px; border-radius:6px; white-space:nowrap;
+  }
+
+  .skill-group{margin-bottom:18px;}
+  .skill-group-label{
+    font-size:12.5px; color:var(--faint); font-family:'JetBrains Mono', monospace;
+    margin-bottom:10px; text-transform:uppercase; letter-spacing:.06em;
+  }
+  .skill-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .skill-tag{font-size:13px; border:1px solid var(--line); background:var(--surface); padding:7px 13px; border-radius:7px; color:#2b2f35;}
+
+  .inv-list{list-style:none; margin:0; padding:0;}
+  .inv-list li{display:flex; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.55;}
+  .inv-list li:first-child{border-top:1px solid var(--line);}
+  .inv-dot{width:6px; height:6px; border-radius:50%; background:var(--indigo); margin-top:7px; flex-shrink:0;}
+  .inv-text b{font-weight:600;}
+  .inv-text span{color:var(--muted);}
+
+  footer{
+    margin-top:20px; border-top:1px solid var(--line); padding:32px 0 46px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .footer-note{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--faint);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row">
+    <div class="nav-mark">Toun Sokliza</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#proof">Recognition</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="hero-net" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#0f8f82" stroke-width="1" fill="none" opacity="0.55">
+        <line x1="40" y1="60" x2="150" y2="40"/>
+        <line x1="150" y1="40" x2="250" y2="90"/>
+        <line x1="40" y1="60" x2="90" y2="160"/>
+        <line x1="150" y1="40" x2="130" y2="150"/>
+        <line x1="250" y1="90" x2="220" y2="200"/>
+        <line x1="90" y1="160" x2="130" y2="150"/>
+        <line x1="130" y1="150" x2="220" y2="200"/>
+        <line x1="90" y1="160" x2="60" y2="250"/>
+        <line x1="220" y1="200" x2="180" y2="270"/>
+      </g>
+      <g fill="#4338ca">
+        <circle cx="40" cy="60" r="4"/>
+        <circle cx="150" cy="40" r="5"/>
+        <circle cx="250" cy="90" r="4"/>
+        <circle cx="90" cy="160" r="4"/>
+        <circle cx="130" cy="150" r="6"/>
+        <circle cx="220" cy="200" r="4"/>
+        <circle cx="60" cy="250" r="4"/>
+        <circle cx="180" cy="270" r="4"/>
+      </g>
+    </svg>
+    <div class="eyebrow">Phnom Penh, Cambodia</div>
+    <h1 class="hero-title">Toun Sokliza</h1>
+    <p class="hero-sub">
+      Supply chain and automation engineering student at RUPP, currently interning in customer service and support at APL Logistics — where coursework in freight systems meets the daily work of moving real shipments.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://kh.linkedin.com/in/toun-sokliza-8a3a97318" target="_blank" rel="noopener">View LinkedIn ↗</a>
+      <a class="btn-ghost" href="#experience">See experience</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="sec-label">01 — About</div>
+    <h2 class="sec-title">Profile</h2>
+    <p class="about-text">
+      Toun Sokliza is a third-year supply chain and automation engineering student who has spent this year putting theory to work: filing ISF documents, updating bills of lading, and coordinating bookings inside a real freight forwarding operation at APL Logistics. Outside the classroom, she's represented her department at an international humanitarian logistics hackathon in Vietnam and helped a student team place in a national entrepreneurship competition. She builds her own tools along the way — Excel trackers, Power BI dashboards — because she'd rather understand a system well enough to build it.
+    </p>
+  </section>
+
+  <section id="experience">
+    <div class="sec-label">02 — Experience</div>
+    <h2 class="sec-title">Work</h2>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Associate Representative, Customer Service & Support</div>
+          <div class="exp-org">APL Logistics (Cambodia) Pte., Ltd. — Intern</div>
+        </div>
+        <div class="exp-period">2026 — Present</div>
+      </div>
+      <ul class="exp-list">
+        <li>Prepares and revises ISF filings and HBL/MBL shipment documentation</li>
+        <li>Enters and maintains shipment data in the ACSR system</li>
+        <li>Coordinates ECU bookings and correspondence with shippers and brokers</li>
+        <li>Reconstructed and formatted a full internship activity report for academic submission</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Marketing & Sales Intern</div>
+          <div class="exp-org">Spring Internship Program</div>
+        </div>
+        <div class="exp-period">Nov 2 — Dec 7</div>
+      </div>
+      <ul class="exp-list">
+        <li>Ran social media marketing to encourage student enrollment</li>
+        <li>Distributed promotional coupons and tracked engagement</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="sec-label">03 — Recognition</div>
+    <h2 class="sec-title">Where this shows up elsewhere</h2>
+    <div class="proof-grid">
+
+      <a class="proof-card" href="https://www.rupp.edu.kh/academics/faculties_and_institutes/faculty_of_engineering/department_of_automation_&_supply_chain_systems_engineering/news/115" target="_blank" rel="noopener">
+        <span class="proof-tag">International Hackathon</span>
+        <div class="proof-top">
+          <div class="proof-title">Humanitarian Logistics Hackathon 2026 — Ho Chi Minh City</div>
+          <span class="proof-arrow">↗</span>
+        </div>
+        <div class="proof-desc">
+          RUPP sent ten students from the Department of Automation & Supply Chain Systems Engineering to compete against teams from Cambodia, Germany, and Vietnam. Toun Sokliza was part of team "Chain Master," one of the department's two entries in the competition.
+        </div>
+        <div class="proof-source">rupp.edu.kh — department news</div>
+      </a>
+
+      <a class="proof-card" href="https://www.facebook.com/share/p/1AYoB6UVR8/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <span class="proof-tag">Exchange Program</span>
+        <div class="proof-top">
+          <div class="proof-title">Regen Asia Summit 2025, Singapore</div>
+          <span class="proof-arrow">↗</span>
+        </div>
+        <div class="proof-desc">
+          Department post covering the delegation's trip to the Regen Asia Summit at the National University of Singapore, focused on sustainable practices and environmental conservation.
+        </div>
+        <div class="proof-source">facebook.com — department post</div>
+      </a>
+
+      <a class="proof-card" href="https://www.facebook.com/share/p/14n3Jhy5gDc/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <span class="proof-tag">Startup Competition</span>
+        <div class="proof-top">
+          <div class="proof-title">Dynamic Entrepreneur Spark Program</div>
+          <span class="proof-arrow">↗</span>
+        </div>
+        <div class="proof-desc">
+          Liza's team, Synergy, placed in the Top 5 of 12 teams for their business plan and MVP product.
+        </div>
+        <div class="proof-source">facebook.com — event post</div>
+      </a>
+
+      <div class="proof-card" style="cursor:default;">
+        <span class="proof-tag">Startup Competition</span>
+        <div class="proof-top">
+          <div class="proof-title">Dynamic Micro Small Enterprise Program</div>
+        </div>
+        <div class="proof-desc">
+          Awarded USD 1,500 for strong entrepreneurial performance and innovation.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-label">04 — Education</div>
+    <h2 class="sec-title">Academic background</h2>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Royal University of Phnom Penh (RUPP)</div>
+        <div class="edu-sub">B.Eng. Supply Chain & Automation Engineering — Year 3</div>
+      </div>
+      <div class="edu-badge">GPA 3.75</div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Hunsen Sereypheap High School</div>
+        <div class="edu-sub">2019 — 2023</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Australian Centre for Education</div>
+        <div class="edu-sub">English studies, 2023 — Present</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-label">05 — Skills</div>
+    <h2 class="sec-title">Toolkit</h2>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Technical</div>
+      <div class="skill-row">
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">SolidWorks</span>
+        <span class="skill-tag">ACSR System</span>
+        <span class="skill-tag">Microsoft Word</span>
+        <span class="skill-tag">Microsoft PowerPoint</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">CapCut</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Languages</div>
+      <div class="skill-row">
+        <span class="skill-tag">Khmer — Native</span>
+        <span class="skill-tag">English — Intermediate</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="involvement">
+    <div class="sec-label">06 — Involvement</div>
+    <h2 class="sec-title">Beyond coursework</h2>
+    <ul class="inv-list">
+      <li><span class="inv-dot"></span><span class="inv-text"><b>YEP Academy Exchange Program</b> — Thailand, climate change and environmental challenges <span>(Sep–Oct)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Cambodia-Japan Digitalized Manufacturing Centre</b> — trainee, machine operation <span>(Dec 2025)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Seminar in Supply Chain System Engineering</b> — poster design and event photography <span>(Nov 2024–Mar 2025)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>League of International Relations Affairs (LIRA)</b> — logistics team member <span>(Aug 2024)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Leng Dei</b> — logistics team, event setup and coordination <span>(Sep–Oct 2025)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Community Youth Leadership Program (CYLP)</b> — project volunteer, House of Hope Campaign <span>(2024–2025)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Media Club & Sports Equipment Rental Club</b> — RUPP <span>(ongoing)</span></span></li>
+      <li><span class="inv-dot"></span><span class="inv-text"><b>Student orientation organizing team</b> <span>— RUPP</span></span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="footer-note">© 2026 Toun Sokliza</div>
+    <a class="btn-ghost" href="https://kh.linkedin.com/in/toun-sokliza-8a3a97318" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </footer>
+
+</div>
+</body>
+</html>
